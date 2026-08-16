@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillBridge - Community Skill Exchange</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-logo">S</div>
+            <div>
+                <h1>SkillBridge</h1>
+                <p>Learn. Share. Grow.</p>
+            </div>
+        </div>
+
+        <nav class="navigation">
+            <button class="nav-item active" data-page="dashboard">Dashboard</button>
+            <button class="nav-item" data-page="profile">My Profile</button>
+            <button class="nav-item" data-page="skills">My Skills</button>
+            <button class="nav-item" data-page="goals">Learning Goals</button>
+            <button class="nav-item" data-page="activities">Activities</button>
+            <button class="nav-item" data-page="discover">Discover</button>
+        </nav>
+
+        <div class="sidebar-card">
+            <h3>Keep learning</h3>
+            <p>Share one skill and learn something new from your community.</p>
+        </div>
+    </aside>
+
+    <div class="app">
+        <header class="topbar">
+            <div>
+                <span class="label">COMMUNITY LEARNING</span>
+                <h2 id="pageTitle">Good to see you!</h2>
+            </div>
+
+            <div class="user-info">
+                <div class="avatar" id="avatar">S</div>
+                <div>
+                    <strong id="headerName">Student</strong>
+                    <small>Member</small>
+                </div>
+            </div>
+        </header>
+
+        <main class="container">
+
+            <section class="page active" id="dashboard">
+                <div class="hero">
+                    <div>
+                        <span class="label">YOUR LEARNING SPACE</span>
+                        <h2>Build your skills, one step at a time.</h2>
+                        <p>Add skills, set goals and discover people who can help you learn.</p>
+                    </div>
+                    <button class="button light" id="manageSkills">Manage Skills</button>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-card">
+                        <span>Teaching</span>
+                        <strong id="teachCount">0</strong>
+                        <small>skills</small>
+                    </div>
+                    <div class="stat-card">
+                        <span>Learning</span>
+                        <strong id="learnCount">0</strong>
+                        <small>skills</small>
+                    </div>
+                    <div class="stat-card">
+                        <span>Goals</span>
+                        <strong id="goalCount">0</strong>
+                        <small>active</small>
+                    </div>
+                    <div class="stat-card">
+                        <span>Activities</span>
+                        <strong id="activityCount">0</strong>
+                        <small>recorded</small>
+                    </div>
+                </div>
+
+                <div class="two-column">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <span class="label">PROGRESS</span>
+                                <h3>Learning progress</h3>
+                            </div>
+                            <strong id="progressText">0%</strong>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-value" id="progressBar"></div>
+                        </div>
+                        <p class="muted">Average progress across your learning goals.</p>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <span class="label">NEXT STEP</span>
+                                <h3>Quick suggestion</h3>
+                            </div>
+                            <span class="idea">✦</span>
+                        </div>
+                        <p class="suggestion" id="suggestion">
+                            Add a skill you can teach to start building your profile.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="two-column">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Current goals</h3>
+                            <button class="text-button" data-open="goals">View all</button>
+                        </div>
+                        <div id="dashboardGoals"></div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Recent activity</h3>
+                            <button class="text-button" data-open="activities">View all</button>
+                        </div>
+                        <div id="dashboardActivities"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="page" id="profile">
+                <div class="section-heading">
+                    <span class="label">ABOUT YOU</span>
+                    <h2>My Profile</h2>
+                    <p>Keep your learning profile simple and useful to the community.</p>
+                </div>
+
+                <div class="card form-card">
+                    <div class="form-grid">
+                        <label>Name
+                            <input id="profileName" placeholder="Your name">
+                        </label>
+                        <label>Email
+                            <input id="profileEmail" type="email" placeholder="you@example.com">
+                        </label>
+                        <label>Course
+                            <input id="profileCourse" placeholder="B.Tech Information Technology">
+                        </label>
+                        <label>Academic Year
+                            <input id="profileAcademic" placeholder="3rd Year">
+                        </label>
+                    </div>
+
+                    <label>Interests
+                        <input id="profileInterests" placeholder="Web development, AI, design">
+                    </label>
+
+                    <label>About Me
+                        <textarea id="profileBio" placeholder="Tell the community a little about yourself"></textarea>
+                    </label>
+
+                    <button class="button primary" id="saveProfile">Save Profile</button>
+                    <span class="success" id="profileMessage"></span>
+                </div>
+            </section>
+
+            <section class="page" id="skills">
+                <div class="section-heading">
+                    <span class="label">SKILL EXCHANGE</span>
+                    <h2>My Skills</h2>
+                    <p>Tell the community what you can share and what you want to learn.</p>
+                </div>
+
+                <div class="two-column">
+                    <div class="card">
+                        <div class="skill-heading">
+                            <div class="skill-icon green">↗</div>
+                            <div>
+                                <h3>I Can Teach</h3>
+                                <p>Skills you are comfortable sharing.</p>
+                            </div>
+                        </div>
+
+                        <input id="teachSkill" placeholder="Skill name">
+                        <input id="teachCategory" placeholder="Category, e.g. Programming">
+                        <button class="button secondary" id="addTeach">Add Teaching Skill</button>
+                        <div class="list" id="teachingList"></div>
+                    </div>
+
+                    <div class="card">
+                        <div class="skill-heading">
+                            <div class="skill-icon purple">↘</div>
+                            <div>
+                                <h3>I Want To Learn</h3>
+                                <p>Skills you want to improve.</p>
+                            </div>
+                        </div>
+
+                        <input id="learnSkill" placeholder="Skill name">
+                        <input id="learnCategory" placeholder="Category, e.g. Design">
+                        <button class="button secondary" id="addLearn">Add Learning Skill</button>
+                        <div class="list" id="learningList"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="page" id="goals">
+                <div class="section-heading">
+                    <span class="label">PERSONAL GROWTH</span>
+                    <h2>Learning Goals</h2>
+                    <p>Set small goals and update them as you learn.</p>
+                </div>
+
+                <div class="card goal-form">
+                    <input id="goalName" placeholder="Goal name">
+                    <input id="goalSkill" placeholder="Skill">
+                    <input id="goalDate" type="date">
+                    <button class="button primary" id="addGoal">Add Goal</button>
+                </div>
+
+                <div id="goalsList"></div>
+            </section>
+
+            <section class="page" id="activities">
+                <div class="section-heading">
+                    <span class="label">LEARNING JOURNAL</span>
+                    <h2>Activities</h2>
+                    <p>Keep a simple record of what you practice and learn.</p>
+                </div>
+
+                <div class="card">
+                    <div class="form-grid">
+                        <input id="activitySkill" placeholder="Skill">
+                        <select id="activityType">
+                            <option>Practice</option>
+                            <option>Course</option>
+                            <option>Project</option>
+                            <option>Reading</option>
+                        </select>
+                        <input id="activityDate" type="date">
+                        <input id="activityDuration" type="number" placeholder="Minutes">
+                    </div>
+
+                    <input id="activityDescription" placeholder="What did you learn or practice?">
+                    <button class="button primary" id="addActivity">Add Activity</button>
+                </div>
+
+                <div id="activitiesList"></div>
+            </section>
+
+            <section class="page" id="discover">
+                <div class="section-heading">
+                    <span class="label">MEET YOUR COMMUNITY</span>
+                    <h2>Discover Skills</h2>
+                    <p>Find people who can share useful skills.</p>
+                </div>
+
+                <div class="card filters">
+                    <input id="search" placeholder="Search people or skills...">
+                    <select id="category">
+                        <option value="">All categories</option>
+                        <option>Programming</option>
+                        <option>Design</option>
+                        <option>Communication</option>
+                        <option>Marketing</option>
+                        <option>Writing</option>
+                    </select>
+                </div>
+
+                <div class="people-grid" id="communityList"></div>
+            </section>
+
+        </main>
+
+        <footer>SkillBridge • Community Skill Exchange and Learning Network</footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
